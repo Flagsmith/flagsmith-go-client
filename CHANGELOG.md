@@ -1,5 +1,19 @@
 # Changelog
 
+## [5.7.1](https://github.com/Flagsmith/flagsmith-go-client/compare/v5.7.0...v5.7.1) (2026-12-05)
+
+
+### CI
+
+* Keep the Go workflow working with a read-only default GITHUB_TOKEN ([#267](https://github.com/Flagsmith/flagsmith-go-client/issues/267)) ([dca2de0](https://github.com/Flagsmith/flagsmith-go-client/commit/dca2de0e99c67d2cf76e963199126e2713afcb5e))
+* Publish from a protected environment and pin actions ([#268](https://github.com/Flagsmith/flagsmith-go-client/issues/268)) ([2f1b7a6](https://github.com/Flagsmith/flagsmith-go-client/commit/2f1b7a609067c7d44c030e923f71dbfb3bb4c1c3))
+* Update sdk-spec to v0.10.1 ([#269](https://github.com/Flagsmith/flagsmith-go-client/issues/269)) ([2992cd5](https://github.com/Flagsmith/flagsmith-go-client/commit/2992cd5adcde9b67f373fa84fd6b6f9d938d452f))
+
+
+### Other
+
+* Use the shared Renovate preset ([#262](https://github.com/Flagsmith/flagsmith-go-client/issues/262)) ([8c8a622](https://github.com/Flagsmith/flagsmith-go-client/commit/8c8a6225f231f97818b09ed1fd884b03a4c74da9))
+
 ## [5.7.0](https://github.com/Flagsmith/flagsmith-go-client/compare/v5.6.0...v5.7.0) (2026-11-20)
 
 
