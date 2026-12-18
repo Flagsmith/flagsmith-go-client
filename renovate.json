@@ -5,6 +5,13 @@
         {
             "matchManagers": ["github-actions", "gomod"],
             "enabled": true
+        },
+        {
+            "description": "The SDK spec harness builds against the SDK source via a replace directive, so the required version is a placeholder.",
+            "matchManagers": ["gomod"],
+            "matchFileNames": ["sdk-spec/go.mod"],
+            "matchPackageNames": ["github.com/Flagsmith/flagsmith-go-client/v5"],
+            "enabled": false
         }
     ]
 }
