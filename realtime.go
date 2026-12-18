@@ -60,7 +60,10 @@ func (r *realtime) start() {
 
 // connect establishes and maintains the SSE connection.
 func (r *realtime) connect() error {
-	resp, err := http.Get(r.streamURL)
+	// Share the client's transport (proxy, TLS), but not its timeout: the stream is long-lived.
+	streamClient := *r.client.client.GetClient()
+	streamClient.Timeout = 0
+	resp, err := streamClient.Get(r.streamURL)
 	if err != nil {
 		return err
 	}
