@@ -1,5 +1,42 @@
 # Changelog
 
+## [5.8.0](https://github.com/Flagsmith/flagsmith-go-client/compare/v5.7.0...v5.8.0) (2026-12-18)
+
+
+### Features
+
+* Add `EventOptions.Timestamp` ([#270](https://github.com/Flagsmith/flagsmith-go-client/issues/270)) ([07fd4b4](https://github.com/Flagsmith/flagsmith-go-client/commit/07fd4b410d66d2b4ab25dd218f0d1d4a7b4cde54))
+
+
+### Bug Fixes
+
+* API errors are not wrapped ([#230](https://github.com/Flagsmith/flagsmith-go-client/issues/230)) ([2c1f5ba](https://github.com/Flagsmith/flagsmith-go-client/commit/2c1f5baec29a98f0a13064202d2206ac68bd220e))
+* use the configured HTTP client for the realtime stream ([#261](https://github.com/Flagsmith/flagsmith-go-client/issues/261)) ([bf6decb](https://github.com/Flagsmith/flagsmith-go-client/commit/bf6decb526acf53a0e05ea791d63a01b4c805a8b))
+
+
+### CI
+
+* Keep the Go workflow working with a read-only default GITHUB_TOKEN ([#267](https://github.com/Flagsmith/flagsmith-go-client/issues/267)) ([dca2de0](https://github.com/Flagsmith/flagsmith-go-client/commit/dca2de0e99c67d2cf76e963199126e2713afcb5e))
+* Publish from a protected environment and pin actions ([#268](https://github.com/Flagsmith/flagsmith-go-client/issues/268)) ([2f1b7a6](https://github.com/Flagsmith/flagsmith-go-client/commit/2f1b7a609067c7d44c030e923f71dbfb3bb4c1c3))
+* Stop Renovate bumping the SDK version in the spec harness ([#273](https://github.com/Flagsmith/flagsmith-go-client/issues/273)) ([b736082](https://github.com/Flagsmith/flagsmith-go-client/commit/b736082e5e9c18811c7160585404464b3b9c2754))
+* Update sdk-spec to v0.10.1 ([#269](https://github.com/Flagsmith/flagsmith-go-client/issues/269)) ([2992cd5](https://github.com/Flagsmith/flagsmith-go-client/commit/2992cd5adcde9b67f373fa84fd6b6f9d938d452f))
+
+
+### Dependency Updates
+
+* pre-commit autoupdate ([#209](https://github.com/Flagsmith/flagsmith-go-client/issues/209)) ([4b3afc6](https://github.com/Flagsmith/flagsmith-go-client/commit/4b3afc6425ae8caa4ad98198ed08d956a2671bf0))
+* Update actions/checkout action to v7 ([#219](https://github.com/Flagsmith/flagsmith-go-client/issues/219)) ([8dec774](https://github.com/Flagsmith/flagsmith-go-client/commit/8dec774230baffea92dc8d52b1eb8f4c60f84029))
+* Update actions/setup-go action to v7.1.0 ([#220](https://github.com/Flagsmith/flagsmith-go-client/issues/220)) ([f13ed6c](https://github.com/Flagsmith/flagsmith-go-client/commit/f13ed6caed9f0ac94cdfa454a8469cbafd7ab54c))
+* Update CodSpeedHQ/action action to v5.8.3 ([#241](https://github.com/Flagsmith/flagsmith-go-client/issues/241)) ([ccec2cb](https://github.com/Flagsmith/flagsmith-go-client/commit/ccec2cb7d042f68efdcef783e4885d2fd974cda2))
+* Update module github.com/ohler55/ojg to v1.28.10 ([#215](https://github.com/Flagsmith/flagsmith-go-client/issues/215)) ([475e30d](https://github.com/Flagsmith/flagsmith-go-client/commit/475e30d3db0d8297044a4e84dbe07750392531fe))
+* Update module github.com/stretchr/testify to v1.12.1 ([#225](https://github.com/Flagsmith/flagsmith-go-client/issues/225)) ([2f55dd7](https://github.com/Flagsmith/flagsmith-go-client/commit/2f55dd7622b0d76a699a36f5e6a9e6e1d7e0bdc3))
+* Update module go.yaml.in/yaml/v3 to v3.0.6 ([#271](https://github.com/Flagsmith/flagsmith-go-client/issues/271)) ([b248db7](https://github.com/Flagsmith/flagsmith-go-client/commit/b248db7bd170c1d5de96e011afddfc217e37174b))
+
+
+### Other
+
+* Use the shared Renovate preset ([#262](https://github.com/Flagsmith/flagsmith-go-client/issues/262)) ([8c8a622](https://github.com/Flagsmith/flagsmith-go-client/commit/8c8a6225f231f97818b09ed1fd884b03a4c74da9))
+
 ## [5.7.0](https://github.com/Flagsmith/flagsmith-go-client/compare/v5.6.0...v5.7.0) (2026-11-20)
 
 
