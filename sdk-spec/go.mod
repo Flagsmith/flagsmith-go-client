@@ -13,4 +13,6 @@ require (
 )
 
 // Build against the SDK source in this repository, not a published release.
+// The required version above is a placeholder. When the SDK moves to a new major
+// version, update the module path here and in the harness imports in the same change.
 replace github.com/Flagsmith/flagsmith-go-client/v5 => ../
