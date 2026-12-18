@@ -43,6 +43,7 @@ type EventOptions struct {
 	Value      interface{}
 	Traits     map[string]interface{}
 	Metadata   map[string]interface{}
+	Timestamp  time.Time
 }
 
 type event struct {
@@ -175,7 +176,7 @@ func (p *EventProcessor) TrackEvent(name string, opts *EventOptions) {
 	if opts == nil {
 		opts = &EventOptions{}
 	}
-	p.bufferEvent(name, nil, opts.Identifier, opts.Value, opts.Traits, opts.Metadata)
+	p.bufferEvent(name, nil, opts.Identifier, opts.Value, opts.Traits, opts.Metadata, opts.Timestamp)
 }
 
 // TrackExposureEvent buffers a $flag_exposure event; it is ignored without an identifier.
@@ -184,7 +185,7 @@ func (p *EventProcessor) TrackExposureEvent(featureName string, identifier strin
 		p.logf(slog.LevelDebug, "not buffering exposure: an exposure requires an identifier", "feature", featureName)
 		return
 	}
-	p.bufferEvent(FlagExposureEvent, &featureName, identifier, value, traits, metadata)
+	p.bufferEvent(FlagExposureEvent, &featureName, identifier, value, traits, metadata, time.Time{})
 }
 
 // Flush sends buffered events and waits for the batches in flight when it was called. Failed
@@ -357,14 +358,18 @@ func (p *EventProcessor) takeLocked(auto bool) *eventBatch {
 }
 
 // bufferEvent encodes the event now and buffers it; unencodable events are dropped.
-func (p *EventProcessor) bufferEvent(name string, featureName *string, identifier string, value interface{}, traits, metadata map[string]interface{}) {
+// A zero timestamp means now.
+func (p *EventProcessor) bufferEvent(name string, featureName *string, identifier string, value interface{}, traits, metadata map[string]interface{}, timestamp time.Time) {
 	defer func() { _ = recover() }()
+	if timestamp.IsZero() {
+		timestamp = time.Now()
+	}
 	e := event{
 		Event:       name,
 		FeatureName: featureName,
 		Value:       stringifyValue(value),
 		Metadata:    map[string]interface{}{},
-		Timestamp:   time.Now().UnixMilli(),
+		Timestamp:   timestamp.UnixMilli(),
 	}
 	if len(traits) > 0 {
 		e.Traits = maps.Clone(traits)
