@@ -258,6 +258,24 @@ func processorGoroutines() []string {
 
 const noServer = "http://localhost:1/"
 
+// An event tracked after the fact keeps the time it happened.
+func TestEventProcessorTimestamp(t *testing.T) {
+	// Given
+	p := newProc(t.Context(), noServer, 100, 0)
+	happened := time.Date(2026, 12, 18, 12, 0, 0, 0, time.UTC)
+	before := time.Now().UnixMilli()
+
+	// When
+	p.TrackEvent("purchase", &EventOptions{Identifier: "u", Timestamp: happened})
+	p.TrackEvent("purchase", &EventOptions{Identifier: "u"})
+
+	// Then
+	events := bufferedEvents(p)
+	require.Len(t, events, 2)
+	assert.Equal(t, happened.UnixMilli(), events[0].Timestamp)
+	assert.GreaterOrEqual(t, events[1].Timestamp, before, "a zero timestamp means now")
+}
+
 // Tracked events are shaped for the wire, and exposures are deduplicated.
 func TestEventProcessorBuffersEvents(t *testing.T) {
 	p := newProc(t.Context(), noServer, 100, 0)

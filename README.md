@@ -31,6 +31,8 @@ Record conversions with `TrackEvent`. Names starting with `$` are reserved.
 err = client.TrackEvent("purchase", &flagsmith.EventOptions{Identifier: "user-123", Value: 49.99})
 ```
 
+An event tracked after the fact, such as one queued while offline, can carry the time it happened in `Timestamp`. The events API rejects one more than 10 days in the past or 24 hours in the future.
+
 ### Delivery and failure handling
 
 Events are sent every 10 seconds (`WithEventsFlushInterval`) or when 1000 are buffered (`WithEventsMaxBufferSize`). Failures never reach the code that tracks, flushes or closes.
