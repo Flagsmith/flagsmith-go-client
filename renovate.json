@@ -1,9 +1,9 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "extends": ["github>Flagsmith/renovate-config:sdk"],
+    "extends": ["github>Flagsmith/renovate-config:sdk", "github>Flagsmith/renovate-config:go"],
     "packageRules": [
         {
-            "matchManagers": ["github-actions", "gomod"],
+            "matchManagers": ["github-actions"],
             "enabled": true
         },
         {
