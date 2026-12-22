@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.8.1](https://github.com/Flagsmith/flagsmith-go-client/compare/v5.8.0...v5.8.1) (2026-12-22)
+
+
+### Dependency Updates
+
+* Update golangci/golangci-lint-action action to v10 ([#274](https://github.com/Flagsmith/flagsmith-go-client/issues/274)) ([c5dec04](https://github.com/Flagsmith/flagsmith-go-client/commit/c5dec04aa398818360b8c1ca108a71bd0c13bfa1))
+
 ## [5.8.0](https://github.com/Flagsmith/flagsmith-go-client/compare/v5.7.0...v5.8.0) (2026-12-18)
 
 
